@@ -1,0 +1,56 @@
+package main
+
+import "fmt"
+
+func main() {
+	var nama, jabatan, jawab string
+	var hadir, kinerja int
+	var gajiPokok, tunjangan, bonus, totalGaji float64
+
+	jawab = "y"
+
+	for jawab == "y" {
+		fmt.Print("Masukkan nama: ")
+		fmt.Scan(&nama)
+
+		fmt.Print("Masukkan jabatan: ")
+		fmt.Scan(&jabatan)
+
+		fmt.Print("Masukkan jumlah kehadiran: ")
+		fmt.Scan(&hadir)
+
+		fmt.Print("Masukkan nilai kinerja: ")
+		fmt.Scan(&kinerja)
+
+		if jabatan == "Manager" {
+			gajiPokok = 8000000
+		} else if jabatan == "Supervisor" {
+			gajiPokok = 6000000
+		} else if jabatan == "Staff" {
+			gajiPokok = 4000000
+		} else {
+			gajiPokok = 0
+			fmt.Println("Jabatan tidak valid.")
+		}
+
+		tunjangan = float64(hadir) * 20000
+
+		if kinerja >= 90 {
+			bonus = gajiPokok * 0.20
+		} else if kinerja >= 80 {
+			bonus = gajiPokok * 0.10
+		} else {
+			bonus = 0
+		}
+
+		totalGaji = gajiPokok + tunjangan + bonus
+
+		fmt.Println("Nama:", nama)
+		fmt.Println("Total Gaji:", totalGaji)
+
+		fmt.Print("Hitung lagi? (y/n): ")
+		fmt.Scan(&jawab)
+	}
+
+	fmt.Println("Selesai.")
+}
